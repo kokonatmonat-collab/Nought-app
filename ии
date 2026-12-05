@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nought</title>
+<style>
+:root{
+  --bg:#080A08; --panel:#0F140F; --panel2:#141A14;
+  --acc:#39FF14; --acc2:#00E5A0; --acc-dim:rgba(57,255,20,.12);
+  --txt:#EDFFEF; --dim:#7D8A7D; --line:rgba(57,255,20,.14);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh;padding-bottom:96px;overflow-x:hidden;
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+
+/* ---------- header ---------- */
+header{padding:22px 0 8px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--acc),var(--acc2));
+  display:grid;place-items:center;font-weight:900;color:#04140A;font-size:19px;
+  box-shadow:0 0 22px rgba(57,255,20,.35)}
+.brand{font-weight:800;letter-spacing:2.5px;font-size:17px}
+.brand span{color:var(--acc)}
+.closebtn{width:34px;height:34px;border-radius:11px;background:var(--panel);border:1px solid var(--line);
+  color:var(--dim);font-size:17px;display:grid;place-items:center;cursor:pointer}
+.closebtn:active{transform:scale(.93)}
+
+/* ---------- hero ---------- */
+.hero{margin:14px 0 22px;padding:22px 20px;border-radius:24px;position:relative;overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%,#123019 0%,#0A120C 60%,var(--panel) 100%);
+  border:1px solid var(--line)}
+.hero::after{content:"";position:absolute;inset:-40% -60% auto auto;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(57,255,20,.22),transparent 70%);filter:blur(14px)}
+.hero h1{font-size:26px;font-weight:800;line-height:1.15;position:relative;z-index:1}
+.hero h1 b{color:var(--acc)}
+.hero p{color:var(--dim);font-size:13px;margin-top:7px;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px;position:relative;z-index:1}
+.stat{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:11px 9px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--acc);font-weight:800}
+.stat span{font-size:10.5px;color:var(--dim);letter-spacing:.3px}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{flex:1;padding:11px 0;border-radius:13px;background:var(--panel);border:1px solid var(--line);
+  color:var(--dim);font-weight:700;font-size:12.5px;letter-spacing:.6px;cursor:pointer;text-transform:uppercase}
+.tab.on{background:var(--acc-dim);color:var(--acc);border-color:rgba(57,255,20,.4);
+  box-shadow:inset 0 0 18px rgba(57,255,20,.08)}
+.view{display:none;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* ---------- cards ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:11px}
+.card h3{font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.card h3 small{color:var(--dim);font-weight:500;font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.05)}
+.row:first-of-type{border-top:0}
+.row .nm{font-size:14px;font-weight:600}
+.row .meta{font-size:11px;color:var(--dim);margin-top:2px}
+.pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--acc-dim);color:var(--acc)}
+.pill.g{background:rgba(0,229,160,.12);color:var(--acc2)}
+.bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc2),var(--acc));
+  box-shadow:0 0 10px rgba(57,255,20,.5)}
+.add{width:100%;padding:13px;border-radius:13px;background:var(--acc-dim);border:1px dashed rgba(57,255,20,.35);
+  color:var(--acc);font-weight:700;font-size:13px;cursor:pointer}
+.add:active{transform:scale(.98)}
+
+/* ---------- timer ---------- */
+.timer{text-align:center;padding:26px 16px;border-radius:24px;background:var(--panel);
+  border:1px solid var(--line);margin-bottom:11px}
+.clock{font-size:52px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,var(--txt),var(--acc2));-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent}
+.btn{width:100%;padding:15px;border:0;border-radius:15px;font-weight:800;font-size:15px;cursor:pointer;
+  letter-spacing:.3px;background:linear-gradient(140deg,var(--acc),var(--acc2));color:#04140A;
+  box-shadow:0 6px 24px rgba(57,255,20,.22)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--panel2);color:var(--dim);border:1px solid var(--line);box-shadow:none;margin-top:9px}
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chip{flex:1;padding:10px 0;border-radius:11px;background:var(--panel);border:1px solid var(--line);
+  color:var(--dim);font-weight:700;font-size:13px;cursor:pointer}
+.chip.on{background:var(--acc-dim);color:var(--acc);border-color:rgba(57,255,20,.4)}
+
+/* ---------- tap game ---------- */
+.tapwrap{text-align:center;padding:22px 16px;border-radius:24px;background:var(--panel);border:1px solid var(--line)}
+.coin{width:112px;height:112px;border-radius:50%;margin:6px auto 16px;cursor:pointer;
+  background:radial-gradient(circle at 34% 30%,#7BFF4F,var(--acc) 45%,#128A1E 100%);
+  box-shadow:0 0 34px rgba(57,255,20,.4),inset 0 -7px 18px rgba(0,0,0,.35);
+  display:grid;place-items:center;font-size:38px;font-weight:900;color:#04140A;
+  transition:transform .07s;user-select:none}
+.coin:active{transform:scale(.9)}
+.tapnum{font-size:34px;font-weight:800;color:var(--acc)}
+.taplab{font-size:12px;color:var(--dim);margin-top:3px}
+
+/* ---------- bottom ---------- */
+.bottom{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(8,10,8,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.bar2{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;
+  background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:9px 12px}
+.pill2{display:flex;align-items:center;gap:8px;padding:6px 13px;border-radius:12px;background:var(--acc-dim)}
+.pill2 b{color:var(--acc);font-size:15px;font-weight:800}
+.pill2 span{font-size:10.5px;color:var(--dim)}
+.bigbtn{width:46px;height:46px;border-radius:15px;background:linear-gradient(140deg,var(--acc),var(--acc2));
+  display:grid;place-items:center;font-size:20px;font-weight:900;color:#04140A;cursor:pointer;
+  box-shadow:0 0 20px rgba(57,255,20,.3)}
+.icn{width:38px;height:38px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;
+  font-size:17px;cursor:pointer}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;z-index:50}
+.modal.on{display:flex}
+.sheet{width:100%;background:var(--panel);border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);animation:up .25s ease}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet h2{font-size:19px;font-weight:800;margin-bottom:16px}
+input,select{width:100%;padding:13px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);
+  color:var(--txt);font-size:15px;margin-bottom:10px;outline:none;font-family:inherit}
+input:focus{border-color:var(--acc)}
+.lbl{font-size:11px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase;margin:12px 0 6px}
+.note{font-size:12px;color:var(--dim);line-height:1.6;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="mark">N</div><div class="brand">NOUGHT</div></div>
+  <div class="closebtn" onclick="closeApp()">✕</div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Привет, <b id="who">Лоли</b></h1>
+    <p id="today">Сегодня</p>
+    <div class="stats">
+      <div class="stat"><b id="sStreak">0</b><span>ДНЕЙ ПОДРЯД</span></div>
+      <div class="stat"><b id="sMin">0</b><span>МИНУТ</span></div>
+      <div class="stat"><b id="sDone">0</b><span>ТЕМ</span></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on" data-v="learn">Learn</div>
+    <div class="tab" data-v="fun">Fun</div>
+    <div class="tab" data-v="socials">Socials</div>
+  </div>
+
+  <!-- LEARN -->
+  <div class="view on" id="v-learn">
+    <div class="card">
+      <h3>Предметы <small id="subjCount"></small></h3>
+      <div id="subjList"></div>
+    </div>
+    <div class="card">
+      <h3>План на сегодня</h3>
+      <div id="planList"></div>
+    </div>
+    <button class="add" onclick="addSubject()">+ Добавить предмет</button>
+    <button class="add" style="margin-top:9px" onclick="addTask()">+ Добавить в план</button>
+  </div>
+
+  <!-- FUN -->
+  <div class="view" id="v-fun">
+    <div class="timer">
+      <div class="chips">
+        <div class="chip on" onclick="setDur(25,this)">25</div>
+        <div class="chip" onclick="setDur(45,this)">45</div>
+        <div class="chip" onclick="setDur(60,this)">60</div>
+      </div>
+      <div class="clock" id="clock">25:00</div>
+      <p style="color:var(--dim);font-size:12px;margin:9px 0 17px" id="timerMsg">Фокус-сессия. Поехали.</p>
+      <button class="btn" id="tbtn" onclick="toggleTimer()">Начать</button>
+      <button class="btn ghost" onclick="resetTimer()">Сбросить</button>
+    </div>
+    <div class="tapwrap">
+      <div style="font-size:12px;color:var(--dim);letter-spacing:1px;margin-bottom:6px">РАЗРЯДИСЬ</div>
+      <div class="coin" onclick="tap()">N</div>
+      <div class="tapnum" id="tapN">0</div>
+      <div class="taplab">очков разрядки</div>
+      <button class="btn ghost" onclick="resetTaps()">Сбросить счётчик</button>
+    </div>
+  </div>
+
+  <!-- SOCIALS -->
+  <div class="view" id="v-socials">
+    <div class="card">
+      <h3>Прогресс <small>поделиться</small></h3>
+      <div class="row"><div><div class="nm">Скриншот прогресса</div>
+        <div class="meta">отправить друзьям одним касанием</div></div>
+        <button class="pill" onclick="share()">Поделиться</button></div>
+      <div class="row"><div><div class="nm">Открыть бота Nought</div>
+        <div class="meta">прямая ссылка на приложение</div></div>
+        <a class="pill g" href="https://t.me/nought_bot" target="_blank">Открыть</a></div>
+    </div>
+    <div class="card">
+      <h3>Данные</h3>
+      <div class="row"><div><div class="nm">Экспорт в файл</div>
+        <div class="meta">резервная копия прогресса</div></div>
+        <button class="pill" onclick="exportData()">Скачать</button></div>
+      <div class="row"><div><div class="nm">Сбросить всё</div>
+        <div class="meta">стереть прогресс с телефона</div></div>
+        <button class="pill g" onclick="resetAll()">Стереть</button></div>
+    </div>
+    <p class="note">Все данные хранятся только в этом браузере<br>и никуда не отправляются.</p>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="bar2">
+    <div class="pill2"><b id="bVal">0</b><span>ФОКУС-МИНУТ</span></div>
+    <div class="bigbtn" onclick="switchTo('fun')">N</div>
+    <div class="icn" onclick="switchTo('learn')">▦</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="sheet">
+    <h2 id="mTitle">Добавить</h2>
+    <div id="mBody"></div>
+    <button class="btn" onclick="saveModal()">Сохранить</button>
+    <button class="btn ghost" onclick="closeModal()">Отмена</button>
+  </div>
+</div>
+
+<script>
+const K='nought_v1';
+// FIX: убрали done из DEF — теперь считается динамически (calcDone)
+const DEF={name:'Лоли',streak:0,lastDay:'',minutes:0,subjects:[
+ {n:'Математика',t:0,g:0},{n:'Украинский язык',t:0,g:0},
+ {n:'Физика',t:0,g:0},{n:'История',t:0,g:0},
+ {n:'Английский язык',t:0,g:0}],plan:[],taps:0};
+let S=load();
+
+function load(){
+  try{
+    const r=JSON.parse(localStorage.getItem(K));
+    if(r&&r.subjects){
+      // FIX: миграция со старой схемы (удаляем устаревшее поле done)
+      delete r.done;
+      return Object.assign(JSON.parse(JSON.stringify(DEF)),r);
+    }
+  }catch(e){}
+  return JSON.parse(JSON.stringify(DEF));
+}
+function save(){localStorage.setItem(K,JSON.stringify(S));}
+function today(){return new Date().toISOString().slice(0,10);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+// FIX: единый расчёт «сделано тем» = темы по предметам + закрытые задачи
+function calcDone(){
+  const fromSubj=S.subjects.reduce((a,s)=>a+(s.t||0),0);
+  const fromPlan=S.plan.filter(p=>p.done).length;
+  return fromSubj+fromPlan;
+}
+
+/* tabs */
+function switchTo(v){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>switchTo(t.dataset.v));
+
+/* streak */
+// FIX: первый заход даёт 0, а не 1 — streak растёт только при наличии реальной активности
+(function(){
+  const t=today();
+  if(!S.lastDay){S.lastDay=t;save();}
+  else if(S.lastDay!==t){
+    const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+    // если заходил вчера — инкремент, иначе сброс (но не ниже 0)
+    S.streak = S.lastDay===y ? S.streak+1 : 0;
+    S.lastDay=t;save();
+  }
+})();
+
+function render(){
+  document.getElementById('who').textContent=S.name;
+  document.getElementById('sStreak').textContent=S.streak;
+  document.getElementById('sMin').textContent=S.minutes;
+  document.getElementById('sDone').textContent=calcDone();
+  document.getElementById('bVal').textContent=S.minutes;
+  const d=new Date();
+  const wd=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'][d.getDay()];
+  document.getElementById('today').textContent=wd+', '+d.getDate()+'.'+(d.getMonth()+1)+' — '+S.subjects.length+' предметов';
+
+  const sl=document.getElementById('subjList');
+  document.getElementById('subjCount').textContent=S.subjects.length+' шт.';
+  sl.innerHTML = S.subjects.length? S.subjects.map((s,i)=>{
+    const pct=s.g?Math.min(100,Math.round(s.t/s.g*100)):0;
+    const full=s.g&&s.t>=s.g;
+    return `<div class="row"><div style="flex:1"><div class="nm">${esc(s.n)}</div>
+      <div class="meta">${s.t} / ${s.g||'—'} тем${pct?' · '+pct+'%':''}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>
+      <div style="display:flex;gap:6px;margin-left:10px">
+        <button class="pill" onclick="bump(${i})" ${full?'disabled style="opacity:.4"':''}>+1</button>
+        <button class="pill g" onclick="delSubj(${i})">✕</button></div></div>`;
+  }).join('') : '<p class="note">Пока пусто. Добавь предмет.</p>';
+
+  const pl=document.getElementById('planList');
+  pl.innerHTML = S.plan.length? S.plan.map((p,i)=>
+    `<div class="row"><div style="flex:1"><div class="nm" style="${p.done?'opacity:.45;text-decoration:line-through':''}">${esc(p.t)}</div>
+     <div class="meta">${esc(p.sub||'')}</div></div>
+     <button class="pill" onclick="toggleTask(${i})">${p.done?'✓':'○'}</button></div>`).join('')
+    : '<p class="note">План пуст.</p>';
+}
+
+// FIX: ограничение по g + больше не трогаем S.done
+function bump(i){const s=S.subjects[i]; if(s.g && s.t>=s.g) return; s.t++; save(); render();}
+function delSubj(i){S.subjects.splice(i,1);save();render();}
+// FIX: убрали ручной инкремент done
+function toggleTask(i){S.plan[i].done=!S.plan[i].done; save(); render();}
+
+/* modal */
+let pending=null;
+function modal(title,body){document.getElementById('mTitle').textContent=title;
+  document.getElementById('mBody').innerHTML=body;document.getElementById('modal').classList.add('on');}
+function closeModal(){document.getElementById('modal').classList.remove('on');pending=null;}
+function addSubject(){pending='subj';modal('Новый предмет',`
+  <div class="lbl">Название</div><input id="i_n" placeholder="Например: Математика">
+  <div class="lbl">Всего тем (необязательно)</div><input id="i_g" type="number" inputmode="numeric" placeholder="например 24">`);}
+function addTask(){pending='task';modal('В план на сегодня',`
+  <div class="lbl">Что сделать</div><input id="i_t" placeholder="Например: решить 10 задач №1–12">
+  <div class="lbl">Предмет</div><input id="i_s" placeholder="Математика">`);}
+function saveModal(){
+  if(pending==='subj'){
+    const n=document.getElementById('i_n').value.trim(); if(!n){closeModal();return;}
+    const g=parseInt(document.getElementById('i_g').value)||0;
+    S.subjects.push({n:n,g:g,t:0});
+  } else if(pending==='task'){
+    const t=document.getElementById('i_t').value.trim(); if(!t){closeModal();return;}
+    S.plan.push({t:t,sub:document.getElementById('i_s').value.trim(),done:false});
+  }
+  save();closeModal();render();
+}
+
+/* timer */
+let dur=25,left=dur*60,run=false,tick=null;
+function setDur(m,el){if(run)return;dur=m;left=m*60;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');paint();}
+function paint(){const m=Math.floor(left/60),s=left%60;
+  document.getElementById('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function toggleTimer(){
+  run=!run;
+  const b=document.getElementById('tbtn');
+  if(run){
+    // FIX: защита от двойного интервала при быстрых кликах
+    if(tick) clearInterval(tick);
+    b.textContent='Пауза';document.getElementById('timerMsg').textContent='Не отвлекайся. Ты в потоке.';
+    tick=setInterval(()=>{
+      left--;paint();
+      if(left<=0){
+        clearInterval(tick);tick=null;run=false;b.textContent='Начать';
+        S.minutes+=dur;save();render();
+        document.getElementById('timerMsg').textContent='Готово! +'+dur+' минут фокуса. Выпей воды.';
+      }
+    },1000);
+  } else {
+    clearInterval(tick);tick=null;
+    document.getElementById('timerMsg').textContent='Пауза. Продолжай, когда будешь готов.';
+  }
+}
+function resetTimer(){clearInterval(tick);tick=null;run=false;left=dur*60;paint();
+  document.getElementById('tbtn').textContent='Начать';
+  document.getElementById('timerMsg').textContent='Фокус-сессия. Поехали.';}
+
+/* tap */
+function tap(){S.taps++;document.getElementById('tapN').textContent=S.taps;save();}
+function resetTaps(){S.taps=0;document.getElementById('tapN').textContent=0;save();}
+
+/* socials */
+function share(){
+  const t=`Мой прогресс в Nought: ${S.streak} дн. подряд, ${S.minutes} мин фокуса, ${calcDone()} тем закрыто 💪`;
+  if(navigator.share){ navigator.share({title:'Nought',text:t}).catch(()=>{}); return; }
+  // FIX: фолбэк с подтверждением, если clipboard не сработал
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>alert('Скопировано в буфер обмена')).catch(()=>alert(t));
+  } else { alert(t); }
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='nought-backup.json';a.click();
+}
+// FIX: удаляем и ключ с именем из TG, чтобы при повторном входе имя подтянулось заново
+function resetAll(){if(confirm('Стереть весь прогресс?')){
+  localStorage.removeItem(K); localStorage.removeItem(K+'_name');
+  S=JSON.parse(JSON.stringify(DEF)); S.lastDay=today(); save(); render();}}
+
+/* telegram */
+function closeApp(){ if(window.Telegram&&Telegram.WebApp) Telegram.WebApp.close(); else history.back(); }
+if(window.Telegram&&Telegram.WebApp){
+  const tg=Telegram.WebApp;
+  tg.ready();tg.expand();
+  // NEW: цвет шапки/фона под тему приложения
+  if(tg.setHeaderColor) tg.setHeaderColor('#080A08');
+  if(tg.setBackgroundColor) tg.setBackgroundColor('#080A08');
+  const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  if
